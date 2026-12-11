@@ -100,17 +100,16 @@ const STATS = (() => {
     if (!total) return { total: 0, diversion: 0, contamination: 0, mistakes: [], byBin: {} };
     let recovered = 0;
     const byBin = {};
+    const mistakes = [];
     for (const entry of log) {
       const item = MODEL.byId(entry.itemId);
       if (!item) continue;
-      const bin = item[profileKey] || item.kr;
-      byBin[bin] = (byBin[bin] || 0) + 1;
-      recovered += RECOVERED[bin] ?? 0;
+      const recommended = item[profileKey] || item.kr;
+      const actual = entry.actual || recommended;
+      byBin[actual] = (byBin[actual] || 0) + 1;
+      recovered += RECOVERED[actual] ?? 0;
+      if (entry.actual && entry.actual !== recommended) mistakes.push({ entry, item });
     }
-    // contamination = items whose own decision is "general" but were logged as recycled
-    const mistakes = log
-      .filter((e) => e.loggedAs && e.loggedAs !== (MODEL.byId(e.itemId) || {})[profileKey])
-      .map((e) => ({ entry: e, item: MODEL.byId(e.itemId) }));
     return {
       total,
       diversion: Math.round((recovered / total) * 100),
