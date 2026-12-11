@@ -27,10 +27,10 @@ The problem is **contamination at the household decision point**: the single wro
 Vanilla HTML, CSS and JavaScript — no framework, no build step, no dependencies, about 65 KB. Static, installable, offline.
 
 - `js/items.js` is the rule table: 86 items × 3 rule profiles (Korea curbside, US curbside, European household), each with the deciding preparation step, the reason, and a substitute. It is data, so a local government could correct one row without touching code.
-- `js/model.js` holds the resolver. TF-IDF vectors are built over every name a person might type — English name, Korean name, aliases — and a query is scored by cosine similarity, nearest rule wins. Confidence is the top cosine normalised against 0.55; below 0.22 the app abstains. The same file computes the log statistics.
+- `js/model.js` holds the resolver. TF-IDF vectors are built over every name a person might type — English name, Korean name, aliases, plus the two-syllable pieces of any Korean word of three or more syllables, because Korean compounds are written without spaces and "피자박스" has to answer a query for "피자". A query is scored by cosine similarity, nearest rule wins. Confidence is the top cosine normalised against 0.55; below 0.22 the app abstains. The same file computes the log statistics.
 - `js/app.js` is state and rendering, with a small `localStorage` store and one function per screen.
 - `sw.js` precaches everything, so the app works with no signal — which matters because the bin is in the basement.
-- `tests/eval.py` measures the resolver on 30 held-out phrasings and 9 nonsense queries, then writes `js/eval.json`, which is the number the Model screen displays. The page cannot show a score the code did not earn.
+- `tests/eval.py` measures the resolver on 40 held-out phrasings (30 English, 10 Korean) and 9 nonsense queries, then writes `js/eval.json`, which is the number the Model screen displays. The page cannot show a score the code did not earn.
 - `tests/smoke.py` drives a real Chromium: query, refusal, profile switching, a Korean query, logging, statistics, browse filter, the model page, persistence and an offline reload.
 
 ## Challenges
@@ -38,11 +38,11 @@ Vanilla HTML, CSS and JavaScript — no framework, no build step, no dependencie
 - **Separating the rule from the retrieval.** My first version was one fuzzy match to a bin. That is exactly the design that fails silently. Splitting it — a written rule that decides, a model that finds the rule — made the abstention possible, and abstention is what makes the app safe.
 - **Three rule profiles, honestly.** Writing the same object three times forced me to notice where the conventional wisdom is local: an aerosol can is metal recycling in Korea and hazardous waste in the EU, a plastic carrier bag is curbside in Seoul and a store drop-off in Ohio.
 - **Making the measurement real.** "It raises awareness" is not a number. The log needed one extra tap — where did it really go — before any claim about contamination could be made.
-- **Measuring without lying to myself.** The first eval run was 27/30, and I fixed the misses with aliases rather than with a lower threshold. The remaining miss is shown on the page.
+- **Measuring without lying to myself.** The first eval run was 27/30, and I fixed the misses with aliases rather than with a lower threshold. The current run is 40/40, which is worth exactly as much as the fact that I wrote the questions myself: the honest claim is that it handles paraphrase and Korean compounds, not that it is right about everything.
 
 ## Accomplishments I am proud of
 
-- 29/30 top-1 accuracy on held-out phrasings, and 9/9 nonsense queries refused — the refusal is the part I care about most.
+- 40/40 top-1 accuracy on the held-out phrasings (30 English, 10 Korean), and 9/9 nonsense queries refused — the refusal is the part I care about most.
 - A rule table that stores disagreement between places instead of hiding it.
 - A log that produces a contamination number from the user's own behaviour, not from a survey.
 

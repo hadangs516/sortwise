@@ -2,7 +2,7 @@
 import functools, http.server, socketserver, threading, time, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.environ.get("OUT", "/workspace/work/p289-shots")
+OUT = os.environ.get("OUT", "shots")
 PORT = 8091
 
 def serve():

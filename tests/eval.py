@@ -42,6 +42,17 @@ CASES = [
     ("coffee mug that broke", "ceramic"),
     ("empty green soju bottle", "soju-bottle"),
     ("instant noodle wrapper", "ramen-pack"),
+    # Korean phrasings, written the way a person describes the thing at the bin
+    ("기름 묻은 피자 박스", "pizza-box"),
+    ("다 마신 투명 페트병", "pet-bottle"),
+    ("전자레인지에 돌린 검은 용기", "black-plastic"),
+    ("커피 내리고 남은 찌꺼기", "coffee-grounds"),
+    ("테이크아웃 종이컵", "coffee-cup"),
+    ("다 쓴 건전지", "battery"),
+    ("손잡이 떨어진 프라이팬", "pots-pans"),
+    ("택배 상자에 있던 뽁뽁이", "bubble-wrap"),
+    ("라면 끓인 봉지", "ramen-pack"),
+    ("깨진 유리컵", "drinking-glass"),
 ]
 
 GIBBERISH = ["qwzxv blorf", "purple elephant parade", "the sound of rain", "xyzzy plugh",

@@ -7,12 +7,22 @@ const MODEL = (() => {
   const STOP = new Set(["a", "an", "the", "of", "and", "or", "my", "old", "used", "empty", "some", "with", "for", "in", "on", "to", "from", "is", "it"]);
 
   function tokenize(text) {
-    return String(text || "")
+    const words = String(text || "")
       .toLowerCase()
       .replace(/[^\p{L}\p{N}\s]/gu, " ")
       .split(/\s+/)
-      .filter((t) => t.length > 1 && !STOP.has(t))
-      .map((t) => (t.length > 4 ? t.replace(/(ies|es|s)$/, "") : t));
+      .filter((t) => t.length > 1 && !STOP.has(t));
+    const out = [];
+    for (const w of words) {
+      out.push(w.length > 4 ? w.replace(/(ies|es|s)$/, "") : w);
+      // Korean compounds are written without spaces: add the two-character
+      // pieces of any word of three or more syllables, so "피자박스" also
+      // matches "피자" and "박스" in a query.
+      if (/^[가-힣]{3,}$/.test(w)) {
+        for (let i = 0; i < w.length - 1; i++) out.push(w.slice(i, i + 2));
+      }
+    }
+    return out;
   }
 
   // documents: one per item, built from every name a person might type

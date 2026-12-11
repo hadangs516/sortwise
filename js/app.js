@@ -104,7 +104,8 @@ function hintBlock() {
 }
 
 function noMatch(res, q, forced) {
-  const near = res.neighbours.filter((n) => n.item).slice(0, 3);
+  // Only real candidates: a neighbour that shares no token with the query scores 0 and is not a guess.
+  const near = res.neighbours.filter((n) => n.item && n.score > 0).slice(0, 3);
   return `<div class="nomatch">
     <h3>${forced ? "Which one is it?" : "Not sure enough to answer"}</h3>
     <p class="muted">${forced ? "Here are the closest rules. Pick the one you meant." : `Nothing in the rule table matches “${esc(q)}” closely enough. A wrong bin contaminates more than the item weighs, so Sortwise would rather say so.`}</p>

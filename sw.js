@@ -1,4 +1,4 @@
-const VERSION = "sortwise-v2";
+const VERSION = "sortwise-v3";
 const ASSETS = ["./", "index.html", "css/app.css", "js/items.js", "js/model.js", "js/app.js", "js/eval.json", "manifest.webmanifest", "icons/icon.svg"];
 
 self.addEventListener("install", (e) => {

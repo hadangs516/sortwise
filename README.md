@@ -44,15 +44,14 @@ Two parts, deliberately separated:
 
 That abstention is the design decision I care most about: a classifier that is right eight times in ten silently contaminates the other two, so the app says "not sure" and shows neighbours.
 
-Measured (`tests/eval.py`, 30 held-out phrasings + 9 nonsense queries):
+Measured (`tests/eval.py`, 40 held-out phrasings — 30 English, 10 Korean — plus 9 nonsense queries):
 
 ```
-top-1 accuracy: 29/30 = 0.967
+top-1 accuracy: 40/40 = 1.000
 refused gibberish: 9/9 = 1.000
-miss: "used coffee capsules" -> coffee-grounds (should be coffee-pod)
 ```
 
-The number on the Model screen is written by that script — the page cannot claim a score the code did not earn. The harness is small and self-authored, which is its main limitation: it measures that the resolver handles paraphrase, not that it generalises to every dialect.
+A perfect score on a set I wrote myself is the weakest kind of evidence, and the harness is honest about what it is: it shows the resolver handles paraphrase and Korean compounds written without a space, not that it generalises to every municipality's wording. The number on the Model screen is written by that script — the page cannot claim a score the code did not earn.
 
 ## Stack
 

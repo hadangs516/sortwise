@@ -54,6 +54,15 @@ def main():
         print("투명 페트병 ->", ko_head)
         if "PET" not in ko_head: fails.append(f"Korean query failed: {ko_head}")
 
+        # 4b. Korean compound written without a space resolves through the bigram index
+        page.fill("#q", "테이크아웃 종이컵")
+        page.wait_for_timeout(300)
+        cup = page.inner_text(".result-title h2")
+        cup_bin = page.inner_text(".bin .value")
+        print("테이크아웃 종이컵 ->", cup, "|", cup_bin)
+        if "coffee" not in cup.lower(): fails.append(f"Korean compound query failed: {cup}")
+        if cup_bin.strip() != "재활용": fails.append(f"KR paper cup should be 재활용 (paper), got {cup_bin}")
+
         # 5. logging + stats
         page.click("[data-log]")
         page.wait_for_timeout(500)
