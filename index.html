@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sortwise — where does this actually go?</title>
+<meta name="description" content="Sortwise answers the only recycling question that matters — where does this go, in your rules, after you prepare it — and keeps score of how much of your household waste actually leaves as material instead of residue." />
+<meta name="theme-color" content="#f6f1e7" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#" data-go="ask">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 9V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 13.5l1.8 1.8 3.6-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Sortwise</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <button class="navbtn" data-view="ask" aria-current="page">Ask</button>
+      <button class="navbtn" data-view="browse">Rules</button>
+      <button class="navbtn" data-view="log">Log</button>
+      <button class="navbtn" data-view="model">Model</button>
+      <button class="navbtn" data-view="about">Why</button>
+    </nav>
+    <label class="profile">
+      <span>Rules for</span>
+      <select id="profileSelect" aria-label="Rule profile">
+        <option value="kr">Korea</option>
+        <option value="us">United States</option>
+        <option value="eu">Europe</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section id="view-ask" class="view"></section>
+  <section id="view-browse" class="view hidden"></section>
+  <section id="view-log" class="view hidden"></section>
+  <section id="view-model" class="view hidden"></section>
+  <section id="view-about" class="view hidden"></section>
+</main>
+
+<footer class="foot">
+  <span>Sortwise keeps everything on this device. No account, no upload, works offline.</span>
+  <span id="fitNote"></span>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+<script src="js/items.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

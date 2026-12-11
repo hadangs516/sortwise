@@ -1,0 +1,17 @@
+{
+ "n": 30,
+ "right": 29,
+ "answered": 30,
+ "gib": 9,
+ "refused": 9,
+ "accuracy": 0.967,
+ "refusal": 1,
+ "misses": [
+  {
+   "q": "used coffee capsules",
+   "want": "coffee-pod",
+   "got": "coffee-grounds",
+   "score": 0.523
+  }
+ ]
+}

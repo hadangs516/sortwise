@@ -1,0 +1,10 @@
+{
+  "name": "Sortwise — where does this actually go?",
+  "short_name": "Sortwise",
+  "description": "Waste-sorting decisions for the items people get wrong, under three rule profiles, with a household log that measures contamination instead of assuming it.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#f6f1e7",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
