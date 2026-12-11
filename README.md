@@ -80,7 +80,7 @@ python3 tests/smoke.py          # needs Playwright + Chromium
 
 ## What I wrote myself, and what tools did
 
-Product, rule content (the 86 items, their per-profile decisions and prep steps), the model choice and threshold, the measurement plan, and every test were directed and reviewed by me; the code was written with an AI coding assistant (Claude, through the Pickle assistant) in a pair-programming loop during the hackathon. No third-party code, library or template is included.
+Product, rule content (the 86 items, their per-profile decisions and prep steps), the model choice and threshold, the measurement plan, and every test were directed and reviewed by me; the code was written with an AI coding assistant (Claude, through the Pickle assistant) in a pair-programming loop during the hackathon. The demo video's narration is synthesized speech (the `edge-tts` Microsoft neural voice `en-US-AndrewNeural`), scripted by me and generated, not recorded by a human; the screen it shows is a real recorded browser session. No third-party code, library or template is included.
 
 ## What is next
 

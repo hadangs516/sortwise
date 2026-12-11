@@ -60,4 +60,4 @@ Vanilla HTML, CSS and JavaScript — no framework, no build step, no dependencie
 
 ## What I used tools for
 
-Product, the rule content (the 86 items, their per-profile decisions and preparation steps), the model choice and threshold, the measurement plan and every test were directed and reviewed by me. The code was written with an AI coding assistant (Claude, through the Pickle assistant) in a pair-programming loop during the hackathon. No third-party code, library or template is included.
+Product, the rule content (the 86 items, their per-profile decisions and preparation steps), the model choice and threshold, the measurement plan and every test were directed and reviewed by me. The code was written with an AI coding assistant (Claude, through the Pickle assistant) in a pair-programming loop during the hackathon. The demo video's narration is synthesized speech (`edge-tts`, the Microsoft neural voice `en-US-AndrewNeural`), scripted by me and generated; the screen it shows is a real recorded browser session. No third-party code, library or template is included.
